@@ -1,0 +1,294 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-cinema);
+  color: var(--off-white);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-cinema);
+  color: var(--off-white);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(16px, 1.05vw, 17px);
+  letter-spacing: -0.014em;
+  line-height: 1.58;
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Editorial Cinema Display & Label Typography */
+.display-type {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+
+.display-type em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.surface-cream .display-type em {
+  color: var(--accent-deep);
+}
+
+.label-type {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* Deep Apple Pro Dark Surfaces */
+.surface-dark {
+  position: relative;
+  background-color: var(--bg-cinema);
+  color: var(--off-white);
+}
+
+.surface-dark--elevated {
+  background-color: var(--bg-suite);
+  background-image: radial-gradient(
+    68% 54% at 50% 58%,
+    rgba(224, 159, 76, 0.055) 0%,
+    rgba(120, 140, 180, 0.04) 40%,
+    rgba(10, 10, 13, 0) 76%
+  );
+}
+
+/* Ultra-subtle optical texture */
+.film-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Apple-style Translucent Frosted Header */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: var(--header-height);
+  padding: 0 var(--gutter);
+  color: var(--off-white);
+  background-color: rgba(10, 10, 12, 0.35);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: color 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(14, 14, 16, 0.78);
+  border-bottom-color: var(--hairline-dark);
+}
+
+.site-header.is-light-bg {
+  color: var(--ink);
+  background-color: rgba(245, 245, 247, 0.78);
+  border-bottom-color: var(--hairline-light);
+}
+
+.site-header__menu {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: opacity 0.2s ease;
+}
+
+.site-header__menu::before {
+  content: '';
+  width: 14px;
+  height: 5px;
+  border-top: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+}
+
+.site-header__brand {
+  justify-self: center;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(14px, 1.05vw, 16px);
+  letter-spacing: -0.015em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.site-header__cta {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px;
+  border-radius: 980px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: var(--off-white);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.site-header.is-light-bg .site-header__cta {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--off-white);
+}
+
+.site-header__cta:hover {
+  transform: scale(1.03);
+  background-color: var(--off-white);
+  border-color: var(--off-white);
+  color: var(--ink);
+}
+
+.site-header__menu:hover {
+  opacity: 0.65;
+}
+
+/* Full-screen Apple-glass navigation overlay */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 var(--gutter) clamp(32px, 4vw, 56px);
+  background-color: rgba(8, 8, 10, 0.98);
+  backdrop-filter: saturate(180%) blur(28px);
+  -webkit-backdrop-filter: saturate(180%) blur(28px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s;
+  overflow: hidden;
+}
+
+.menu-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.menu-overlay__top {
+  position: relative;
+  z-index: 2;
+  height: var(--header-height);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  border-bottom: 1px solid var(--hairline-dark);
+}
+
+.menu-overlay__close {
+  justify-self: start;
+}
+
+.menu-overlay__brand {
+  justify-self: center;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+}
+
+.menu-overlay__nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.4vh, 16px);
+  margin: auto 0;
+}
+
+.menu-overlay__link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 20px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(38px, 5.4vw, 78px);
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  color: var(--off-white);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
+}
+
+.menu-overlay__link:hover {
+  transform: translateX(14px);
+  font-style: italic;
+  color: var(--accent);
+}
+
+.menu-overlay__num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--off-white-muted);
+}
+
+.menu-overlay__footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  border-top: 1px solid var(--hairline-dark);
+  padding-top: 18px;
+  color: var(--off-white-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-overlay,
+  .menu-overlay__link,
+  .site-header__cta {
+    transition: none;
+  }
+}
